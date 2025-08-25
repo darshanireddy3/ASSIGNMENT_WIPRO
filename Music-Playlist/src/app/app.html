@@ -1,0 +1,36 @@
+<mat-toolbar color="primary">
+  🎵 Music Playlist
+</mat-toolbar>
+
+<div class="filter-bar">
+  <mat-form-field appearance="outline">
+    <mat-label>Filter by</mat-label>
+    <mat-select [(ngModel)]="filterBy">
+      <mat-option value="">None</mat-option>
+      <mat-option value="artist">Artist</mat-option>
+      <mat-option value="album">Album</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" *ngIf="filterBy">
+    <mat-label>Search</mat-label>
+    <input matInput [(ngModel)]="filterValue" placeholder="Enter {{filterBy}}" />
+  </mat-form-field>
+</div>
+
+<div class="songs-list">
+  <mat-card *ngFor="let song of filteredSongs" [class.top-rated]="song.rating >= 5">
+    <mat-card-title>{{ song.name }}</mat-card-title>
+    <mat-card-content>
+      <p><b>Artist:</b> {{ song.artist }}</p>
+      <p><b>Album:</b> {{ song.album }}</p>
+      <p><b>Duration:</b> {{ song.duration }}</p>
+      <p><b>Rating:</b> ⭐ {{ song.rating }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="accent">
+        <mat-icon>play_arrow</mat-icon> Play
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
