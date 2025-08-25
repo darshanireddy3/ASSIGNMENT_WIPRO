@@ -1,0 +1,49 @@
+<div class="feedback-container">
+  <mat-card class="feedback-card">
+    <h2 style="text-align:center; color:#1a2dab;">Feedback Form</h2>
+
+    <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Name*</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error *ngIf="feedbackForm.get('name')?.invalid && feedbackForm.get('name')?.touched">
+          Name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Email*</mat-label>
+        <input matInput formControlName="email" />
+        <mat-error *ngIf="feedbackForm.get('email')?.invalid && feedbackForm.get('email')?.touched">
+          Please enter a valid email
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Subject*</mat-label>
+        <input matInput formControlName="subject" maxlength="40" />
+        <mat-hint align="end">{{ feedbackForm.get('subject')?.value?.length || 0 }}/40</mat-hint>
+        <mat-error *ngIf="feedbackForm.get('subject')?.invalid && feedbackForm.get('subject')?.touched">
+          Subject is required (max 40 characters)
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Comments*</mat-label>
+        <textarea matInput formControlName="comments" maxlength="350"></textarea>
+        <mat-hint align="end">{{ feedbackForm.get('comments')?.value?.length || 0 }}/350</mat-hint>
+        <mat-error *ngIf="feedbackForm.get('comments')?.invalid && feedbackForm.get('comments')?.touched">
+          Comments are required (max 350 characters)
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="feedbackForm.invalid">
+        Submit
+      </button>
+    </form>
+
+    <div *ngIf="submitted" style="margin-top:15px; text-align:center; color:green;">
+      ✅ Thank you! We will get back to you shortly!
+    </div>
+  </mat-card>
+</div>
