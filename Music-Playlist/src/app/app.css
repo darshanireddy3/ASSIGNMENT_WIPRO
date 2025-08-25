@@ -1,0 +1,17 @@
+.songs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+mat-card.top-rated {
+  border: 2px solid gold;
+  background-color: #fff8e1;
+}

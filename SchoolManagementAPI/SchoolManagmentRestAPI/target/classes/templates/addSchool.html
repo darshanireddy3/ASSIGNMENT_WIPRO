@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add School</title>
+</head>
+<body>
+<div class="container">
+    <h2>Add New School</h2>
+    <form th:action="@{/schools/saveSchoolDetails}" th:object="${school}" method="post">
+        <input type="text" th:field="*{schoolName}" placeholder="School Name" required />
+        <input type="text" th:field="*{schoolAddress}" placeholder="School Address" required />
+        <button type="submit">Save</button>
+    </form>
+</div>
+</body>
+</html>
